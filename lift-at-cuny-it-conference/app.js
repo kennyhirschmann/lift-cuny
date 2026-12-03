@@ -6,7 +6,7 @@ const state = {search:'',day:'all',topic:'all',campus:'all',sort:'original'};
 const $ = id => document.getElementById(id);
 const DAY_NAMES = {'2026-12-03':'Thursday, December 3','2026-12-04':'Friday, December 4'};
 const ORDER = ['2026-12-03','2026-12-04'];
-const TIMES = ['9:30 AM','11:00 AM','12:45 PM','1:00 PM','2:00 PM','2:15 PM','3:50 PM'];
+const TIMES = ['9:30 AM','10:45 AM','12:45 PM','1:00 PM','2:00 PM','2:15 PM','3:30 PM'];
 const escapeHTML = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ICONS = {
  code:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m10 9-3 3 3 3m4-6 3 3-3 3"/>',
