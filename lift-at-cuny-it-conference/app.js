@@ -1,6 +1,6 @@
 'use strict';
 // Set to true after adding room values to sessions.js.
-const SHOW_ROOMS = false;
+const SHOW_ROOMS = true;
 const DATA = window.SESSIONS || [];
 const state = {search:'',day:'all',topic:'all',campus:'all',sort:'original'};
 const $ = id => document.getElementById(id);
