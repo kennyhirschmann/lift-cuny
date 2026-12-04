@@ -82,7 +82,10 @@ function openDetails(id){
  $('dialogPresenters').textContent=s.presenters.join(', ');
  $('dialogRoom').hidden=!(SHOW_ROOMS&&s.room);
  $('dialogRoom').textContent=s.room?`Room: ${s.room}`:'';
- $('sessionDialog').showModal();
+ renderSessionMap(SHOW_ROOMS ? s.room : '');
+ const dialog = $('sessionDialog');
+ dialog.showModal();
+ dialog.scrollTop = 0;
 }
 function applyDay(next){state.day=next;document.querySelectorAll('.day-button').forEach(b=>{const active=b.dataset.day===next;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});render();}
 function reset(){state.search='';state.topic='all';state.campus='all';state.sort='original';$('search').value='';$('topic').value='all';$('campus').value='all';$('sort').value='original';applyDay('all');}

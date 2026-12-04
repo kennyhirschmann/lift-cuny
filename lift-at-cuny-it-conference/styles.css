@@ -169,3 +169,33 @@
   .room { font-size: 7pt !important; margin: 1mm 0 0 !important; }
   * { print-color-adjust: exact !important; -webkit-print-color-adjust: exact !important; }
 }
+
+/* Floor plans in session details */
+#plan{margin-top:16px}
+.floor-svg{display:block;width:100%;height:auto;border:1px solid #c7d6e8;border-radius:10px;background:#f5f8fc}
+.floor-svg text{font:700 15px system-ui,sans-serif;fill:#152e50;text-anchor:middle;dominant-baseline:middle}
+.floor-svg .room-shape{fill:#dce9f8;stroke:#7893b5;stroke-width:1.5}
+.floor-svg .landmark .room-shape{fill:#e6ebef;stroke:#98a8b9}
+.floor-svg .selected .room-shape{fill:#ffe19a;stroke:#8a4b00;stroke-width:3}
+.floor-svg .estimate .room-shape{stroke-dasharray:8 5}
+.floor-svg .footprint{fill:#fff;stroke:#284565;stroke-width:2.5}
+.floor-svg .hallway .room-shape{fill:#f6f9fc;stroke:#afbecc}
+.floor-svg .inferred .room-shape{fill:#eef2f6;stroke:#a5b4c5;stroke-dasharray:3 4}
+.floor-svg .approach-outline{fill:#eef4f9;stroke:#7893b5;stroke-width:2;stroke-dasharray:6 4}
+.floor-svg .approach-line{fill:none;stroke:#527396;stroke-width:1.5}
+.floor-svg{background:#f6f8fb}
+.floor-svg .footprint{stroke:#172d48;stroke-width:3}
+.floor-svg .room-shape{stroke:#435c74;stroke-width:1.4}
+.floor-svg .landmark .room-shape{fill:#e5edf2;stroke:#536d83}
+.floor-svg .hallway .room-shape{fill:#fff;stroke:#8599ac}
+.floor-svg .void .room-shape{fill:#f7f9fb;stroke:#6f8497;stroke-dasharray:4 3}
+.floor-svg .selected.estimate .room-shape{fill:#ffd778;fill-opacity:.72}
+.floor-svg .plan-symbol{fill:none;stroke:#334b65;stroke-width:1.2}
+#map-panel{margin-top:20px;padding-top:14px;border-top:1px solid #c7d6e8}
+#map-panel figcaption{margin-top:6px;color:#405674;font-size:.82rem;text-align:center}
+#map-panel h3{margin:0 0 8px}
+#sessionDialog:not([open]){display:none}
+#map-panel figure{width:min(100%,360px);margin:14px auto 0}
+#map-panel .floor-svg{max-height:280px}
+#map-panel .location{margin-top:12px;padding:10px 14px;background:#edf4ff;border-left:4px solid #2866a8}
+#map-panel .location p{margin:0}

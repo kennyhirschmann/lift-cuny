@@ -9,6 +9,7 @@
   <link rel="icon" type="image/png" href="assets/lift-logo-original.png">
   <link rel="stylesheet" href="styles.css">
   <script src="sessions.js" defer></script>
+  <script src="floor-plans.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body id="page-top">
@@ -91,7 +92,13 @@
   </main>
   <dialog id="sessionDialog" class="session-dialog" aria-labelledby="dialogTitle" aria-describedby="dialogDescription">
     <div class="dialog-top"><span class="dialog-kicker">LIFT@CUNY · SESSION DETAILS</span><button type="button" class="dialog-close" id="dialogClose" aria-label="Close session details">×</button></div>
-    <div class="dialog-body"><span id="dialogDate" class="dialog-date"></span><h2 id="dialogTitle"></h2><div id="dialogTopics" class="tags dialog-tags"></div><p id="dialogCampus" class="dialog-campus"></p><div id="dialogDescription" class="dialog-description"></div><h3 class="dialog-presenters-heading">Presenters</h3><p id="dialogPresenters" class="dialog-presenters"></p><p id="dialogRoom" class="dialog-room" hidden></p></div>
+    <div class="dialog-body"><span id="dialogDate" class="dialog-date"></span><h2 id="dialogTitle"></h2><div id="dialogTopics" class="tags dialog-tags"></div><p id="dialogCampus" class="dialog-campus"></p><div id="dialogDescription" class="dialog-description"></div><h3 class="dialog-presenters-heading">Presenters</h3><p id="dialogPresenters" class="dialog-presenters"></p><p id="dialogRoom" class="dialog-room" hidden></p><section id="map-panel" class="session-map" aria-labelledby="map-title" hidden><h3 id="map-title">Floor plan</h3><div class="location" role="status" aria-atomic="true">
+<p id="directions"></p>
+</div>
+<figure id="plan">
+<svg id="plan-svg" class="floor-svg" viewBox="0 0 480 320" role="img" aria-labelledby="svg-title"></svg>
+<figcaption>Close approximation. Not to scale.</figcaption>
+</figure></section></div>
     <div class="dialog-footer"><span class="mini-chevron" aria-hidden="true"></span><button type="button" id="dialogDone" class="button button-primary">Close details</button></div>
   </dialog>
   <a class="back-to-top" href="#page-top" aria-label="Back to top" title="Back to top"><span aria-hidden="true">↑</span><span class="back-to-top-label">Top</span></a>
