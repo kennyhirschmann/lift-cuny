@@ -86,24 +86,19 @@ const floors = {
     ]
   },
   ninth: {
-    label: 'Ninth floor · architectural reference',
+    label: 'Ninth floor',
     zones: [
-      ['unlabeledNorth', 43, 62, 332, 25, []],
-      ['unlabeledNW', 43, 87, 73, 72, []],
-      ['unlabeledNE', 310, 87, 65, 22, []],
-      ['stairNorth', 116, 101, 68, 58, ['Stair A']],
-      ['upperLift', 193, 117, 84, 42, ['Elevators']],
-      ['hallNorth', 83, 159, 292, 34, ['North corridor']],
-      ['hallWest', 83, 193, 36, 88, []],
-      ['openArea', 119, 193, 176, 88, ['Central opening']],
-      ['unlabeledEast', 295, 193, 80, 88, []],
-      ['hallSouth', 83, 281, 292, 32, ['South corridor']],
-      ['stairSouth', 116, 313, 68, 51, ['Stair B']],
-      ['lowerLift', 193, 313, 84, 42, ['Elevators']],
-      ['unlabeledSW', 43, 313, 73, 51, []],
-      ['unlabeledSE', 310, 313, 65, 51, []],
-      ['unlabeledSouth', 43, 364, 332, 27, []],
-      ['estimate', 290, 111, 85, 48, ['Possible', '9.64 area']]
+      ['unlabeledNorth', 43, 62, 332, 50, []],
+      ['stairNorth', 120, 121, 47, 51, ['Stair A']],
+      ['upperLift', 175, 132, 86, 40, ['Elevators']],
+      ['hallNorth', 89, 174, 286, 22, ['North hallway']],
+      ['room964', 75, 198, 94, 82, ['Room 9.64']],
+      ['unlabeledCenter', 170, 198, 80, 78, []],
+      ['openArea', 267, 198, 103, 78, ['Open area']],
+      ['hallSouth', 89, 282, 286, 22, ['South hallway']],
+      ['stairSouth', 120, 306, 47, 46, ['Stair B']],
+      ['lowerLift', 175, 306, 86, 40, ['Elevators']],
+      ['unlabeledSouth', 43, 360, 332, 30, []]
     ]
   },
   sixth: {
@@ -139,20 +134,19 @@ const locations = {
   roomL285: ['Room L2.85 · New Building, lower level L2', 'On lower level L2, follow the main corridor along the 59th Street side. Room L2.85 is immediately past L2.84 when coming from the Black Box Theater.', 'lowerSecond', 'rL285'],
   theater: ['Lobby Level Theater · New Building', 'The theater lobby is next to the 59th Street entrance.', 'lobby', 'theater'],
   dining: ['Student Dining Hall East · New Building, 2nd floor', 'From the theater and atrium side, take the stairs up from the open lobby and continue along the long second-level landing into the New Building. From Haaren Hall, use the second-level crossing. The Faculty & Staff Lounge sits between the open foyer and Student Dining Hall East. The presentation area is the rightmost third of the hall as drawn. The Faculty & Staff Dining Room is a separate room on the south side, across the foyer and escalators.', 'second', 'east'],
-  agency: ['Room 9.64 · New Building, 9th floor', 'Take the New Building elevators to the 9th floor. Follow ninth-floor signs for Conference Room 9.64. Look for the 59th Street wing on the north side. Follow the signs for Conference Room 9.64.', 'ninth', 'estimate']
+  agency: ['Room 9.64 · New Building, 9th floor', 'From the north elevator bank, head west toward Stair A and look for the blue-carpeted area and double doors marked Room 9.64.', 'ninth', 'room964']
 };
 
 const el = id => document.getElementById(id);
 
 function drawZone([id, x, y, width, height, lines], selected) {
   const style = id === selected ? 'selected' : id.startsWith('inferred') ? 'inferred' : id.startsWith('hall') ? 'hallway' : id === 'openArea' ? 'void' : 'landmark';
-  const estimate = id === 'estimate' ? ' estimate' : '';
   const center = id === 'diningHall' ? x + 147 : x + width / 2;
   const core = /^stair|^.*[Ll]ift$|^elevators|^escalator/.test(id);
   const top = y + height / 2 - (lines.length - 1) * 8 - (core && height >= 38 ? 8 : 0);
   const labels = lines.map((line, i) => '<text x="' + center + '" y="' + (top + i * 16) + '">' + line.replaceAll('&', '&amp;') + '</text>').join('');
   const symbol = core && height >= 38 ? drawCore(id, x + width / 2, y + height - 12) : '';
-  return '<g class="' + style + estimate + '"><rect class="room-shape" x="' + x + '" y="' + y + '" width="' + width + '" height="' + height + '"/>' + labels + symbol + '</g>';
+  return '<g class="' + style + '"><rect class="room-shape" x="' + x + '" y="' + y + '" width="' + width + '" height="' + height + '"/>' + labels + symbol + '</g>';
 }
 
 function drawCore(id, x, y) {
@@ -179,9 +173,8 @@ function showLocation(key) {
   const [room, directions, floorId, selected] = locations[key];
   el('plan').hidden = false;
   const floor = floors[floorId];
-  const estimated = key === 'agency';
   el('directions').textContent = directions;
-  const title = estimated ? 'Ninth-floor schematic based on the SOM architectural drawing, with possible area for Room 9.64' : floor.label + ' schematic, ' + (selected ? 'destination highlighted: ' : 'orientation for ') + room;
+  const title = floor.label + ' schematic, ' + (selected ? 'destination highlighted: ' : 'orientation for ') + room;
   const plan = el('plan-svg');
   const tower = floorId === 'sixth' || floorId === 'ninth';
   plan.setAttribute('viewBox', tower ? '0 0 418 430' : floorId === 'second' ? '0 0 650 320' : '0 0 480 320');
